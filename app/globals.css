@@ -232,21 +232,15 @@ footer a:hover {
 }
 .collage h1 {
   position: absolute;
-  z-index: 65;
-  top: 9.74vw;
-  inset-inline: 0;
-  height: 16.25vw;
-  text-align: center;
-  overflow: hidden;
-  font-size: 20vw;
-  font-weight: 400;
-  line-height: 0.81;
-  letter-spacing: -0.081em;
-  white-space: nowrap;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
 }
-.collage h1 span {
-  display: inline-block;
-  padding-inline-end: 0.08em;
+.hero-mark {
+  display: block;
+  width: clamp(240px, 35vw, 580px);
+  overflow: visible;
 }
 .hero-base {
   position: relative;
@@ -350,7 +344,7 @@ figcaption > span,
 }
 .service-grid {
   display: grid;
-  grid-template-columns: 31% 1fr;
+  grid-template-columns: minmax(0, 24fr) minmax(0, 76fr);
   gap: 24px;
   margin-top: 5vw;
 }
@@ -366,7 +360,11 @@ dl > div,
   border-top: 1px solid var(--rule);
   padding: 22px 0 30px;
 }
-dt,
+.service-grid dt {
+  font-size: clamp(22px, 1.9vw, 28px);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
 .step-grid h4 {
   font-size: clamp(24px, 2.6vw, 40px);
 }
@@ -375,6 +373,77 @@ dd,
   margin-top: 12px;
   font-size: 18px;
   color: var(--dim);
+}
+.service-grid dd {
+  margin-top: 12px;
+  font-size: 16px;
+}
+.service-grid dd p {
+  line-height: 1.55;
+}
+.service-makes {
+  margin-bottom: 12px;
+  color: var(--paper);
+}
+.service-makes strong {
+  display: inline-block;
+  margin-inline-end: 0.7em;
+  font-weight: 400;
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+@media (max-width: 760px) {
+  .service-grid .service-row {
+    padding: 0;
+  }
+  .service-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+    padding: 18px 0;
+    text-align: left;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+  }
+  .service-toggle-icon {
+    flex: 0 0 16px;
+    position: relative;
+    height: 1px;
+    background: currentColor;
+  }
+  .service-toggle-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform: rotate(90deg);
+    transition: transform 280ms ease;
+  }
+  .service-toggle[aria-expanded="true"] .service-toggle-icon::after {
+    transform: rotate(0deg);
+  }
+  .service-grid .service-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    margin: 0;
+    transition: grid-template-rows 320ms cubic-bezier(.22, .8, .25, 1);
+  }
+  .service-grid .service-panel[inert] {
+    grid-template-rows: 0fr;
+  }
+  .service-panel-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .service-panel-inner > p:last-child {
+    padding-bottom: 22px;
+  }
 }
 .intro-row,
 .step-grid,
@@ -602,13 +671,8 @@ footer nav {
     grid-column: 2;
     grid-row: 1/3;
   }
-  .collage h1 {
-    inset: -11px 0 0;
-    height: 80px;
-    margin: auto;
-    z-index: 80;
-    font-size: min(86px, 21vw);
-    line-height: 80px;
+  .hero-mark {
+    width: min(65vw, 285px);
   }
   .plate-1 {
     left: 3px;
@@ -638,10 +702,10 @@ footer nav {
     display: none;
   }
   .plate-6 {
-    left: 224px;
-    top: 188px;
-    width: 131px;
-    height: 131px;
+    left: 198px;
+    top: 264px;
+    width: 157px;
+    height: 105px;
   }
   .plate-7 {
     left: 188px;
@@ -755,7 +819,7 @@ footer nav {
   }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .hero-track:not([data-ready]) :is(.mask, h1 span, .mast, .hero-base > *) {
+  .hero-track:not([data-ready]) :is(.mask, .hero-mark, .mast, .hero-base > *) {
     opacity: 0;
   }
 }

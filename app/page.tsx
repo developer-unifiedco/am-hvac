@@ -1,28 +1,70 @@
+import localFont from "next/font/local";
 import Image from "next/image";
 import { ContactForm } from "./contact-form";
 import { Hero } from "./hero";
+import { ServiceList } from "./service-list";
 import { SectionMotion } from "./section-motion";
 
+const serviceFont = localFont({
+  src: "./fonts/BarlowSemiCondensed-Medium.ttf",
+  weight: "500",
+  display: "swap",
+  preload: false,
+});
+
 const services = [
-  ["HVAC installation", "Air conditioning and ventilation for new spaces."],
-  ["Preventive maintenance", "Scheduled servicing to reduce breakdowns."],
-  ["AC repair and troubleshooting", "Inspection, diagnosis and repair."],
-  ["Ventilation systems", "Fresh air circulation throughout your building."],
-  ["Ducting and air distribution", "Ductwork for effective airflow."],
-  ["System upgrades", "Improvements and replacements for existing systems."],
+  {
+    title: "Industrial chillers",
+    makes: "Trane, Carrier, YORK and other manufacturers",
+    description: "A production line can lose cooling even while its chiller is running. We maintain and repair chilled-water systems for industrial facilities, starting with the temperature and flow the process needs. We compare those requirements with readings at the chiller and the equipment it supplies. If cooling falls short during a shift, we check the pump, strainers, heat exchangers and controls to locate the restriction or loss of capacity. We discuss repair timing around your production schedule, then check how the system responds once the line is back under load.",
+  },
+  {
+    title: "Medical chillers",
+    description: "MRI scanners, CT scanners and radiotherapy linear accelerators have model-specific cooling requirements. When a chiller raises an alarm or struggles to hold temperature, we review the equipment’s specified coolant, flow rate and temperature range with the facility’s engineering team. We trace the cooling circuit from the chiller to the equipment connection, checking circulation, filters, heat rejection and temperature readings. We agree an access window with the facility and record the conditions at the connection after servicing so its equipment team can complete its return-to-use checks.",
+  },
+  {
+    title: "HVAC installation",
+    description: "For a new building or fit-out, we look at how each room will be used, when it will be occupied and where heat builds up. That assessment guides equipment sizing, indoor and outdoor unit positions, and the routes for ducts, pipework and condensate drains. We coordinate the installation with ceiling works and leave access to filters, valves and controls for future servicing. At handover, we check drainage, airflow and control settings, walk the operator through everyday use and point out the items that need routine attention.",
+  },
+  {
+    title: "Preventive maintenance",
+    description: "A filter in a dusty warehouse and one in a lightly used office can need attention at different intervals. We plan visits around operating hours, site conditions and equipment history. Visits cover filters, coils, drains, fans and the controls that start and stop the system. We compare operating readings with earlier visits to spot gradual changes, such as weaker airflow or longer cooling cycles. We explain what needs attention now, what can wait until the next shutdown and which parts of the system need closer monitoring.",
+  },
+  {
+    title: "AC repair and troubleshooting",
+    description: "A warm room, a recurring shutdown and water below an indoor unit each call for a different investigation. We ask when the problem occurs, reproduce the symptom where possible and check the relevant controls, airflow, condensate drainage or refrigeration circuit. A unit that cools in the morning but struggles in the afternoon needs checking under those conditions. We explain the fault and proposed repair, then run the system and check the affected room so you can judge whether the original problem has been resolved.",
+  },
+  {
+    title: "Ventilation systems",
+    description: "A space can reach its temperature setting and still feel stuffy. We assess how outdoor air reaches occupied rooms and how stale air leaves them. Occupancy, operating hours and the layout of adjoining spaces guide the placement and operation of supply and extract equipment. We inspect fans, filters, grilles and dampers along the air path. For example, a running extract fan can move very little air if a closed room has no route for replacement air. After installation or service, we check airflow with the space in its usual configuration.",
+  },
+  {
+    title: "Ducting and air distribution",
+    description: "When one office is cold and the room at the far end stays warm, the problem can lie in the ductwork. We follow the supply and return routes, looking for leaking joints, crushed flexible duct, poorly set dampers or a grille left in the wrong place after a partition moved. For new layouts, we plan branch routes and diffuser positions around the spaces they serve. For existing systems, the work may involve sealing a joint, changing a branch or balancing neighbouring outlets. We compare airflow at the affected rooms after the adjustments.",
+  },
+  {
+    title: "System upgrades",
+    description: "A change of tenant, longer shifts or added equipment can push an existing HVAC system beyond its original duty. We review the current cooling demand, condition of the equipment and history of repairs to identify which parts can stay and where a change would make a difference. The scope may be as small as revising controls or as extensive as replacing a unit and adapting its connections. We explain the options, access requirements and expected interruptions before work begins, then test the upgraded system against the way the building is used today.",
+  },
 ];
 const sectors = [
   [
-    "villa",
-    "Residential",
-    "Buildings and villas",
-    "Contemporary villa set among trees",
+    "ahu",
+    "Industrial",
+    "Industrial facilities",
+    "Air handling equipment and industrial ductwork",
   ],
   [
     "office",
     "Commercial",
     "Offices and commercial buildings",
     "Glass office towers seen from street level",
+  ],
+  [
+    "villa",
+    "Residential",
+    "Buildings and villas",
+    "Contemporary villa set among trees",
   ],
   ["hotel", "Hospitality", "Hotels and resorts", "Poolside hotel terrace"],
   [
@@ -36,12 +78,6 @@ const sectors = [
     "Logistics",
     "Warehouses and factories",
     "Distribution warehouse with high-bay storage",
-  ],
-  [
-    "ahu",
-    "Industrial",
-    "Industrial facilities",
-    "Air handling equipment and industrial ductwork",
   ],
 ];
 const process = [
@@ -145,21 +181,14 @@ export default function Home() {
               </div>
               <figcaption>Air distribution</figcaption>
             </figure>
-            <dl>
-              {services.map(([title, description]) => (
-                <div key={title}>
-                  <dt className="ink-title">{title}</dt>
-                  <dd>{description}</dd>
-                </div>
-              ))}
-            </dl>
+            <ServiceList services={services} titleClass={serviceFont.className} />
           </div>
         </section>
         <section id="industries" className="section industries">
           <div className="intro-row">
             <h2 data-lift>The spaces we serve.</h2>
             <p>
-              Residential, commercial and industrial HVAC services across the
+              Industrial, commercial and residential HVAC services across the
               UAE.
             </p>
           </div>

@@ -4,6 +4,21 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { animateHero, heroLayers } from "./hero-motion";
 
+function AmMark({ className }: { className: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 408 184"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M0 184 122 14 282 184H81l15-20h144L123 40 20 184Z" />
+      <path d="M181 0l113 120L408 0v184h-16V42l-98 103-97-103v30l-16-17Z" />
+    </svg>
+  );
+}
+
 export function Hero() {
   const track = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -19,17 +34,7 @@ export function Hero() {
       id="top"
     >
       <div className="entry-loader" aria-label="Loading AM HVAC">
-        <svg
-          className="loader-mark"
-          viewBox="0 0 408 184"
-          role="img"
-          aria-label="AM HVAC"
-        >
-          <path
-            fill="currentColor"
-            d="M0 184 122 14 282 184H81l15-20h144L123 40 20 184ZM181 0l113 120L408 0v184h-16V42l-98 103-97-103v30l-16-17Z"
-          />
-        </svg>
+        <AmMark className="loader-mark" />
         <div className="load-status">
           <span role="status">Loading</span>
           <output aria-hidden="true">0%</output>
@@ -76,16 +81,15 @@ export function Hero() {
       </header>
       <div className="hero-stage">
         <div className="collage">
-          {heroLayers.map(({ image }, i) => (
+          {heroLayers.map((layer, i) => (
             <div
-              aria-hidden="true"
               className={`plate plate-${i + 1}`}
-              key={image}
+              key={layer.image}
             >
               <div className="mask">
                 <Image
-                  src={`/media/${image}.webp`}
-                  alt=""
+                  src={`/media/${layer.image}.webp`}
+                  alt={"alt" in layer ? layer.alt : ""}
                   fill
                   sizes="(max-width: 760px) 50vw, 32vw"
                   loading="eager"
@@ -93,8 +97,8 @@ export function Hero() {
               </div>
             </div>
           ))}
-          <h1 id="hero-title">
-            <span>AM HVAC</span>
+          <h1 id="hero-title" aria-label="AM HVAC">
+            <AmMark className="hero-mark" />
           </h1>
         </div>
         <div className="hero-base">

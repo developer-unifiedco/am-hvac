@@ -24,7 +24,12 @@ export const heroLayers = [
     mobile: [50, 270, 50, 650],
   },
   { image: "elbow", desktop: [165, -150, 7.813, 41.667], mobile: null },
-  { image: "fan", desktop: [195, 255, 0, 26.042], mobile: [195, 235, 50, 250] },
+  {
+    image: "medical-chiller",
+    alt: "Medical chiller in an equipment room beside an MRI scanner",
+    desktop: [195, 255, 0, 26.042],
+    mobile: [195, 235, 50, 250],
+  },
   {
     image: "factory",
     desktop: [235, -360, 18.229, 33.854],
@@ -40,7 +45,8 @@ export function animateHero(root: HTMLElement) {
   const masks = plates.map(
     (plate) => plate.querySelector<HTMLElement>(".mask")!,
   );
-  const title = root.querySelector<HTMLElement>("h1 span")!;
+  const mark = root.querySelector<SVGSVGElement>(".hero-mark")!;
+  const pieces = Array.from(mark.querySelectorAll("path"));
   const header = root.querySelector<HTMLElement>("header")!;
   const copy = root.querySelector<HTMLElement>(".hero-base")!;
   let cleanup = () => {};
@@ -68,15 +74,16 @@ export function animateHero(root: HTMLElement) {
         index * 0.27,
       );
     });
-    const titleOffset = mobile
-      ? "85px"
-      : innerWidth <= 1024
-        ? "17.5vw"
-        : "21vw";
     intro.fromTo(
-      title,
-      { y: titleOffset },
-      { y: 0, duration: 1.8 },
+      mark,
+      { yPercent: 35, opacity: 0, clipPath: "inset(100% 0 0)" },
+      {
+        yPercent: 0,
+        opacity: 1,
+        clipPath: "inset(0%)",
+        duration: 1.5,
+        onComplete: () => { mark.style.clipPath = "none"; },
+      },
       mobile ? 1.25 : 1.52,
     );
     const chromeStart = mobile ? 2.8 : 2.5;
@@ -105,6 +112,23 @@ export function animateHero(root: HTMLElement) {
     }
     function connectScroll() {
       if (scrollTweens.length) return;
+      // Translate in the mark's own coordinates so the split scales with it.
+      pieces.forEach((piece, index) => {
+        const direction = index === 0 ? -1 : 1;
+        scrollTweens.push(
+          gsap.fromTo(
+            piece,
+            { x: 0, y: 0, opacity: 1 },
+            {
+              x: direction * 360,
+              y: direction * -95,
+              opacity: 0,
+              ease: "none",
+              scrollTrigger: trigger(0, () => innerHeight * 0.9),
+            },
+          ),
+        );
+      });
       heroLayers.forEach((layer, index) => {
         const path = mobile ? layer.mobile : layer.desktop;
         if (!path) return;
@@ -163,7 +187,7 @@ export function animateHero(root: HTMLElement) {
         tween.scrollTrigger?.kill();
         tween.kill();
       }
-      gsap.set([...plates, ...masks, title, header, copy, ...copy.children], {
+      gsap.set([...plates, ...masks, mark, ...pieces, header, copy, ...copy.children], {
         clearProps: "transform,opacity,clipPath",
       });
     };

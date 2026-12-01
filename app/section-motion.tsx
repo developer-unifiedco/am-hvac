@@ -187,8 +187,8 @@ export function SectionMotion() {
       animations.push(zoom);
       [number, label, mask].forEach((el) => styled.add(el));
 
-      for (const row of all(".service-grid dl > div, .step-grid li")) {
-        const lines = row.querySelectorAll("dt, dd, h4, p");
+      for (const row of all(wide ? ".service-row, .step-grid li" : ".step-grid li")) {
+        const lines = row.querySelectorAll("dt, dd, h4, .step-grid li p");
         lines.forEach((line, index) =>
           fromTo(
             line,
@@ -204,7 +204,7 @@ export function SectionMotion() {
           ),
         );
       }
-      for (const text of all(".ink-title")) {
+      for (const text of all(wide ? ".ink-title" : ".step-grid .ink-title")) {
         fromTo(
           text,
           { "--ink": "0%" },
@@ -392,6 +392,13 @@ export function SectionMotion() {
           },
         );
       }
+      // Mobile disclosures shift every scroll scene below the service list.
+      let resizeTimer = 0;
+      const serviceResize = new ResizeObserver(() => {
+        clearTimeout(resizeTimer);
+        resizeTimer = window.setTimeout(() => ScrollTrigger.refresh(), 80);
+      });
+      if (!wide) serviceResize.observe(document.querySelector(".service-grid dl")!);
       const refreshFrame = requestAnimationFrame(() => {
         ScrollTrigger.refresh();
         // Enhancing the pinned scenes changes the document height after native hash navigation.
@@ -403,6 +410,8 @@ export function SectionMotion() {
       });
       cleanup = () => {
         enquiry.removeEventListener("focusin", revealForm);
+        serviceResize.disconnect();
+        clearTimeout(resizeTimer);
         cancelAnimationFrame(refreshFrame);
         stopWheel();
         for (const animation of animations) {
