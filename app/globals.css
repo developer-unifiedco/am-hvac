@@ -113,8 +113,6 @@ dd {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  font-size: 19px;
 }
 .brand img {
   width: clamp(55px, 5.6vw, 92px);
@@ -623,10 +621,6 @@ footer nav {
   .mast {
     gap: 12px;
     height: 70px;
-  }
-  .brand {
-    gap: 7px;
-    font-size: 14px;
   }
   .menu-toggle {
     display: block;

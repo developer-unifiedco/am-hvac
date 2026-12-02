@@ -52,7 +52,7 @@ export function Hero() {
         }}
       >
         <a href="#top" aria-label="AM HVAC home" className="brand">
-          <Image src="/media/am.png" width={76} height={34} alt="" /> HVAC
+          <Image src="/media/am.png" width={76} height={34} alt="" />
         </a>
         <button
           type="button"
